@@ -1,4 +1,4 @@
-# Slipcase Profiles — Design Document
+# Slipcase Profiles Design Document
 
 **Covers:** Framework 1.0, Shared Conventions 1.0
 

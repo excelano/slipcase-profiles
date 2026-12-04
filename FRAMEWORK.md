@@ -1,4 +1,4 @@
-# Slipcase Profiles — Framework
+# Slipcase Profiles Framework
 
 **Version:** 1.0  
 **Status:** draft  
@@ -10,12 +10,12 @@ A profile defines how Slipcase containers are used for one purpose. It gives mea
 
 The key words **MUST**, **MUST NOT**, and **MAY** are to be interpreted as described in BCP 14 ([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119), [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) when, and only when, they appear in capitals.
 
-**Slipcase** — the container specification at <https://github.com/excelano/slipcase>, cited as SPEC §n.  
-**Profile** — a specification, written against this framework, giving meaning to a container for one purpose.  
-**Profile table** — the one top-level table in the flyleaf that a profile owns (§3).  
-**Profile prefix** — the one directory under which a profile's additional members live (§4).  
-**Kind** — what a container is within a profile, named by the `kind` key (§5).  
-**Implementation of a profile** — a program that reads or writes containers according to that profile.
+**Slipcase**: the container specification at <https://github.com/excelano/slipcase>, cited as SPEC §n.  
+**Profile**: a specification, written against this framework, giving meaning to a container for one purpose.  
+**Profile table**: the one top-level table in the flyleaf that a profile owns (§3).  
+**Profile prefix**: the one directory under which a profile's additional members live (§4).  
+**Kind**: what a container is within a profile, named by the `kind` key (§5).  
+**Implementation of a profile**: a program that reads or writes containers according to that profile.
 
 A container is conformant to a profile, or not, in the same way that it is conformant to Slipcase or not: the profile's specification states properties that can be checked against the file. This framework states the properties every profile shares.
 
@@ -40,9 +40,9 @@ profile_version = "1.0"
 kind = "record"
 ```
 
-- **`profile`** — string. A URI that identifies the profile and resolves to its specification. It is the profile's identity: it is the same for every version of the profile, and two tables carrying different `profile` values belong to different profiles whatever their table names.
-- **`profile_version`** — string. The version of the profile's specification that the table conforms to. §6.
-- **`kind`** — string. What this container is within the profile. §5.
+- **`profile`**: string. A URI that identifies the profile and resolves to its specification. It is the profile's identity: it is the same for every version of the profile, and two tables carrying different `profile` values belong to different profiles whatever their table names.
+- **`profile_version`**: string. The version of the profile's specification that the table conforms to. §6.
+- **`kind`**: string. What this container is within the profile. §5.
 
 A table carrying a `profile` key is a profile table. An implementation MUST identify a profile by the `profile` value and MUST NOT take a table's name as evidence of which profile it is. A profile's specification fixes its table name (§9), so a table whose name is not the one its `profile` value's specification fixes is non-conformant to that profile.
 

@@ -1,4 +1,4 @@
-# Slipcase Dublin Profile — Specification
+# Slipcase Dublin Profile Specification
 
 **Version:** 1.0  
 **Status:** draft  
@@ -19,8 +19,8 @@ The key words **MUST**, **MUST NOT**, and **MAY** are to be interpreted as descr
 | Kinds | `resource` |
 | Conventions used | none |
 
-**Resource** — what a `[dublin]` table describes: the content file, or what the content file stands for.  
-**Element** — one of the fifteen keys of §2.2.
+**Resource**: what a `[dublin]` table describes: the content file, or what the content file stands for.  
+**Element**: one of the fifteen keys of §2.2.
 
 ## 2. Resources
 

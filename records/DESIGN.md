@@ -1,4 +1,4 @@
-# Slipcase Records Profile — Design Document
+# Slipcase Records Profile Design Document
 
 **Specification version:** 1.0 (draft)
 

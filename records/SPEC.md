@@ -1,4 +1,4 @@
-# Slipcase Records Profile — Specification
+# Slipcase Records Profile Specification
 
 **Version:** 1.0  
 **Status:** draft  
@@ -21,10 +21,10 @@ The key words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** are to be interpre
 | Kinds | `record`, `hold`, `aggregation`, `disposal-batch` |
 | Conventions used | identifiers, hashes, dates and instants, chained logs |
 
-**Record** — a container of kind `record`.  
-**Records root** — the directory holding a records-management system's central state: its schedule, register, hold matters, and aggregations (§7).  
-**Series** — a line of a retention schedule, identified by the organization's code for it, that governs how long a record is kept.  
-**Unclassified** — a container carrying no `[records]` table, or one whose `kind` is not `record`, considered as a candidate record. An unclassified container is not a record and nothing in this profile acts on it.
+**Record**: a container of kind `record`.  
+**Records root**: the directory holding a records-management system's central state: its schedule, register, hold matters, and aggregations (§7).  
+**Series**: a line of a retention schedule, identified by the organization's code for it, that governs how long a record is kept.  
+**Unclassified**: a container carrying no `[records]` table, or one whose `kind` is not `record`, considered as a candidate record. An unclassified container is not a record and nothing in this profile acts on it.
 
 A container that Slipcase calls undetermined is never passed over silently where records are expected: an undetermined container can hide a record (§9).
 
@@ -36,8 +36,8 @@ An **agent** is a person, or a system acting on a person's authority, in the org
 actor = { email = "rm@example.com", id = "8f1c2b9e-1d4a-4e5f-9a0b-6c7d8e9f0a1b" }
 ```
 
-- **`email`** — string. The address external systems match on.
-- **`id`** — string, non-empty. A stable identifier from the organization's directory, which survives a change of name or address. Its form is the directory's.
+- **`email`**: string. The address external systems match on.
+- **`id`**: string, non-empty. A stable identifier from the organization's directory, which survives a change of name or address. Its form is the directory's.
 
 Two agents are the same when their `id` values are equal. `email` is for people reading and for systems that have nothing else.
 
@@ -154,9 +154,9 @@ disposition = "Temporary"
 schedule_version = "20261005T140211Z-3fa9c2e1b7d0"
 ```
 
-- **`code`** — string, non-empty. The organization's code for the series, as it appears in the schedule (§3). Never a vendor's identifier. Two entries MUST NOT carry the same `code`.
-- **`trigger`** — date, optional. The date retention is measured from. Absent while the record is awaiting the event that starts its retention; present once that event has been recorded (§2.8, `event_applied`).
-- **`snapshot`** — table, optional. What the schedule said about the series when the entry was written, for a reader with no schedule to hand. Every key in it is a string, and every key is optional. It is informational: no decision under this profile is taken from a snapshot, and a snapshot that differs from the schedule is reported, never acted on (§8). It is written with its entry, and changes only in an operation that appends a `classified`, `reclassified`, or `renumbered` event for that series (§2.8).
+- **`code`**: string, non-empty. The organization's code for the series, as it appears in the schedule (§3). Never a vendor's identifier. Two entries MUST NOT carry the same `code`.
+- **`trigger`**: date, optional. The date retention is measured from. Absent while the record is awaiting the event that starts its retention; present once that event has been recorded (§2.8, `event_applied`).
+- **`snapshot`**: table, optional. What the schedule said about the series when the entry was written, for a reader with no schedule to hand. Every key in it is a string, and every key is optional. It is informational: no decision under this profile is taken from a snapshot, and a snapshot that differs from the schedule is reported, never acted on (§8). It is written with its entry, and changes only in an operation that appends a `classified`, `reclassified`, or `renumbered` event for that series (§2.8).
 
 Most records have one series. A record MAY have several, and §8 defines what that means for its retention.
 
@@ -171,9 +171,9 @@ type = "legal"
 applied = 2026-03-12
 ```
 
-- **`matter`** — identifier. The hold matter's `id`. Two entries MUST NOT carry the same `matter`.
-- **`type`** — string, `legal` or `extension`. Copied from the matter when applied.
-- **`applied`** — date. When the hold was applied to this record.
+- **`matter`**: identifier. The hold matter's `id`. Two entries MUST NOT carry the same `matter`.
+- **`type`**: string, `legal` or `extension`. Copied from the matter when applied.
+- **`applied`**: date. When the hold was applied to this record.
 
 A record under any hold MUST NOT be destroyed, and MUST NOT have its content file replaced or a component removed (§2.9). An entry is removed when its matter is released, leaving other entries intact.
 
@@ -188,9 +188,9 @@ target = "01927a55-2b1c-7e4d-9f6a-3c4d5e6f7a8b"
 title = "Vendor contract C-4471"
 ```
 
-- **`type`** — string, one of the following. Any other value is non-conformant.
-- **`target`** — identifier. The `id` of the other record or aggregation.
-- **`title`** — string, optional. The target's title when the relation was written, for a reader who cannot reach the target.
+- **`type`**: string, one of the following. Any other value is non-conformant.
+- **`target`**: identifier. The `id` of the other record or aggregation.
+- **`title`**: string, optional. The target's title when the relation was written, for a reader who cannot reach the target.
 
 | `type` | Meaning | Consequence under this profile |
 |---|---|---|
@@ -214,9 +214,9 @@ size = 20311
 sha256 = "a9f2c1d0e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1"
 ```
 
-- **`member`** — string. The member's name, which MUST begin with `records/components/` and MUST satisfy FRAMEWORK §4. Two entries MUST NOT name the same member.
-- **`filename`** — string, non-empty. The part's original filename, for display and for extraction.
-- **`mime_type`**, **`size`**, **`sha256`** — as for the content file (§2.2, §2.3), determined when the component was added.
+- **`member`**: string. The member's name, which MUST begin with `records/components/` and MUST satisfy FRAMEWORK §4. Two entries MUST NOT name the same member.
+- **`filename`**: string, non-empty. The part's original filename, for display and for extraction.
+- **`mime_type`**, **`size`**, **`sha256`**: as for the content file (§2.2, §2.3), determined when the component was added.
 
 Every member of the container under `records/components/` MUST be named by one entry, and every entry MUST name a member the container holds. A container failing either is non-conformant.
 
@@ -279,9 +279,9 @@ Every entry records where the container was when the entry was written. The same
 location = { root = "legal", path = "contracts/C-4471/invoice-2024-0117.pdf.slpc", raw = '\\files\legal\contracts\C-4471\invoice-2024-0117.pdf.slpc' }
 ```
 
-- **`root`** — string, optional. The name of a share root declared in the records root's settings (§7) under which the container was found. Absent when the container was under no declared root.
-- **`path`** — string. The container's path relative to `root`, with `/` separators, NFC-normalized. Present when and only when `root` is.
-- **`raw`** — string. The path as the operating system reported it, always present.
+- **`root`**: string, optional. The name of a share root declared in the records root's settings (§7) under which the container was found. Absent when the container was under no declared root.
+- **`path`**: string. The container's path relative to `root`, with `/` separators, NFC-normalized. Present when and only when `root` is.
+- **`raw`**: string. The path as the operating system reported it, always present.
 
 A root is matched against the container's canonical path: on Windows a mapped drive letter resolves to the UNC path it stands for, so a container reached as `Z:\contracts\...` is under a root declared as `\\files\legal`.
 
@@ -716,10 +716,10 @@ macos = "/Volumes/legal"
 linux = "/mnt/legal"
 ```
 
-- **`organization`** — string. The organization's name, as it appears on a certificate.
-- **`fiscal_year_start_month`** — integer, 1 to 12. The month the fiscal year begins (§8.2).
-- **`roots`** — a table of **share roots**, each a table keyed by platform (`windows`, `macos`, `linux`) giving the path at which that share is mounted there. A root's name is what event locations record (§2.8.1). A platform with no entry cannot resolve that root, and a container found there has a location with no `root`.
-- **`operator_identity`** — string, optional. The one value is `verified`: the organization requires that the person operating any implementation that writes in this root has been verified against an identity provider (§9). Absent, nothing is required.
+- **`organization`**: string. The organization's name, as it appears on a certificate.
+- **`fiscal_year_start_month`**: integer, 1 to 12. The month the fiscal year begins (§8.2).
+- **`roots`**: a table of **share roots**, each a table keyed by platform (`windows`, `macos`, `linux`) giving the path at which that share is mounted there. A root's name is what event locations record (§2.8.1). A platform with no entry cannot resolve that root, and a container found there has a location with no `root`.
+- **`operator_identity`**: string, optional. The one value is `verified`: the organization requires that the person operating any implementation that writes in this root has been verified against an identity provider (§9). Absent, nothing is required.
 
 A root's name is permanent once any event has recorded it: renaming it would orphan every location that names it. A root's mount paths MAY change.
 

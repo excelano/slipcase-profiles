@@ -1,4 +1,4 @@
-# Slipcase Dublin Profile — Design Document
+# Slipcase Dublin Profile Design Document
 
 **Specification version:** 1.0 (draft)
 

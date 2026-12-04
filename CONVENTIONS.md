@@ -1,4 +1,4 @@
-# Slipcase Profiles — Shared Conventions
+# Slipcase Profiles Shared Conventions
 
 **Version:** 1.0  
 **Status:** draft  
@@ -75,9 +75,9 @@ The example is a real log: the first `prev` is the hash of the seed `01927c3e-8b
 
 Every entry MUST contain:
 
-- **`seq`** — integer. `1` for the first entry, and one more than the previous entry's for each entry after it.
-- **`at`** — an instant (§3). Entries need not be in `at` order: a clock can be wrong, and `seq` is the order.
-- **`prev`** — a hash (§2). §4.3.
+- **`seq`**: integer. `1` for the first entry, and one more than the previous entry's for each entry after it.
+- **`at`**: an instant (§3). Entries need not be in `at` order: a clock can be wrong, and `seq` is the order.
+- **`prev`**: a hash (§2). §4.3.
 
 The profile defines every other key an entry carries.
 

@@ -113,5 +113,36 @@ class CheckSchedule(unittest.TestCase):
         self.assertTrue(got.stdout.startswith("loaded 308 rows"), got.stdout)
 
 
+class CheckDublin(unittest.TestCase):
+    def test_every_example_gets_the_manifests_verdict(self):
+        got = run("check-dublin.py", "--examples")
+        self.assertEqual(got.returncode, 0, got.stdout)
+        self.assertTrue(got.stdout.endswith("12 cases, 0 disagreeing\n"), got.stdout)
+
+    def test_each_rule_refuses_what_breaks_it(self):
+        head = 'slipcase_version = "1.1"\n[content]\nfile = "a.txt"\n'
+        table = ('[dublin]\nprofile = "https://slipcaseformat.org/profiles/dublin"\n'
+                 'profile_version = "1.0"\nkind = "resource"\n')
+        cases = {
+            table + 'title = ["A"]\n': "conformant",
+            table + 'title = "A"\n': "non-conformant (2.3)",
+            table + 'title = []\n': "non-conformant (2.3)",
+            table + 'title = [""]\n': "non-conformant (2.3)",
+            table + 'date = [2024-05-02]\n': "non-conformant (2.3)",
+            table + 'note = 1\n': "conformant",
+            table.replace('"resource"', '"thing"'): "non-conformant (FRAMEWORK 5)",
+            table.replace('"1.0"', '"2.0"'): "out-of-scope (FRAMEWORK 6)",
+            table.replace("dublin]", "elsewhere]"): "non-conformant (FRAMEWORK 3)",
+            '[other]\nprofile = "https://example.com/p"\n': "not-dublin",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, (text, verdict) in enumerate(cases.items()):
+                path = pathlib.Path(tmp) / f"{i}.toml"
+                path.write_text(head + text)
+                with self.subTest(text=text):
+                    got = run("check-dublin.py", path)
+                    self.assertEqual(got.stdout, f"{path}: {verdict}\n", got.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
